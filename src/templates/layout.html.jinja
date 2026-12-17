@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block head %}
+    {% endblock %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css' )}}" />
+    <title>{% block title %}{% endblock %} - Dice Roller</title>
+</head>
+<body>
+    <header>
+        <h1>Awesome Dice Roller!</h1>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        {% block footer %}
+            &copy; Copyright 2026 by
+            {% block author %}
+                {{ _author | default("Test")}}
+            {% endblock %}
+        {% endblock %}
+    </footer>
+</body>
+</html>

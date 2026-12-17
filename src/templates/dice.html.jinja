@@ -1,0 +1,65 @@
+
+{% extends "layout.html.jinja" %}
+
+{% block title %}
+    Dices
+{% endblock %}
+
+{% block content %}
+
+<div>
+    {% if _dices %}
+        <p>Look at these beautiful dices!</p>
+        <ul>
+            {% for dice in _dices %}
+                <li>{{ dice["numberOfSides"] }} sided dice</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No dices available.</p>
+    {% endif %}
+
+    <button id="add-dice-button" type="button" onclick="showForm()">Add new dice</button>
+
+    <form id="add-dice-form" style="display: none; margin-top: 1rem;">
+        <label for="sides-input">Enter the number of sides for the new dice:</label>
+        <input type="number" id="sides-input" name="numberOfSides" min="2" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function showForm() {
+            document.getElementById("add-dice-form").style.display = "block";
+            document.getElementById("add-dice-button").style.display = "none";
+        }
+
+        async function addNewDice() {
+            const sides = document.getElementById("sides-input").value;
+
+            try {
+                const response = await fetch("api/dices", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ numberOfSides: Number(sides) })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message);
+                }
+
+                location.reload();
+            }
+            catch (error) {
+                alert(error.message);
+            }
+        }
+
+        document.getElementById("add-dice-form").addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addNewDice();
+        });
+    </script>
+</div>
+
+{% endblock %}

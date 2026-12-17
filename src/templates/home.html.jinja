@@ -1,0 +1,19 @@
+{% extends "layout.html.jinja" %}
+
+{% block title %}
+    Hello-Home
+{% endblock %}
+
+{% block content %}
+
+<div class="centered">
+    <h2>Flask Exercise</h2>
+    
+    <p>This is a small application, written in Python, to demonstrate the features of Flask and the templating engine Jinja2.</p>
+
+    <button onclick="location.href='/dices'">
+        Look at dices
+    </button>
+</div>
+
+{% endblock %}
